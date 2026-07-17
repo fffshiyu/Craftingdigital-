@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-page="noir"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>fofocode — one day one creative website</title>
+  <link rel="icon" type="image/webp" href="fo_icon.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Playfair+Display:ital,wght@1,700&amp;family=ZCOOL+KuaiLe&amp;family=Fredoka:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ── LOCAL EDITORIAL FONTS ── */
+    @font-face {
+      font-family: 'Balgin';
+      src: url('fonts/Balgin-BoldExpanded.woff2') format('woff2'),
+           url('fonts/Balgin-BoldExpanded.woff') format('woff'),
+           url('fonts/Balgin-BoldExpanded.ttf') format('truetype');
+      font-weight: 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Rahovets';
+      src: url('fonts/rahovets/Rahovets.otf') format('opentype');
+      font-weight: 700;
+      font-display: swap;
+    }
+
+    /* ── THEME TOKENS ── */
+    :root {
+      --bg:           #000000;
+      --fg:           #ffffff;
+      --fg-muted:     rgba(255,255,255,0.50);
+      --fg-dim:       rgba(255,255,255,0.28);
+      --border:       rgba(255,255,255,0.08);
+      --btn-outline-border: rgba(255,255,255,0.28);
+      --btn-outline-hover:  rgba(255,255,255,0.04);
+      --btn-solid-bg: #ffffff;
+      --btn-solid-fg: #000000;
+      --btn-primary-bg: #ffffff;
+      --btn-primary-fg: #000000;
+      --cam-bg:       #0f0f0f;
+      --cam-header:   #1a1a1a;
+      --cam-border:   rgba(255,255,255,0.10);
+      --cam-hint:     rgba(255,255,255,0.28);
+      --cam-grip:     rgba(255,255,255,0.20);
+      --vignette:     #000000;
+      --skeleton:     rgba(255,255,255,0.55);
+      --landmark:     #ffffff;
+      --landmark-fill:rgba(255,255,255,0.25);
+      --shadow:       rgba(0,0,0,0.80);
+      --theme-icon:   '☽';
+      /* sticker style — dark */
+      --ink:          rgba(255,255,255,0.85);
+      --hot:          #FF4D8D;
+      --hot-fg:       #ffffff;
+      --cream:        #2a2a2a;
+      --card:         #141414;
+      --sticker-shadow: 3px 3px 0 rgba(255,255,255,0.14);
+    }
+
+    [data-theme="pink"] {
+      --bg:           #FECCD1;
+      --fg:           #1A0810;
+      --fg-muted:     rgba(26,8,16,0.50);
+      --fg-dim:       rgba(26,8,16,0.30);
+      --border:       rgba(26,8,16,0.08);
+      --btn-outline-border: rgba(26,8,16,0.28);
+      --btn-outline-hover:  rgba(26,8,16,0.05);
+      --btn-solid-bg: #C94E6A;
+      --btn-solid-fg: #ffffff;
+      --btn-primary-bg: #1A0810;
+      --btn-primary-fg: #ffffff;
+      --cam-bg:       #F5BCC3;
+      --cam-header:   #EEB0B8;
+      --cam-border:   rgba(201,78,106,0.22);
+      --cam-hint:     rgba(26,8,16,0.35);
+      --cam-grip:     rgba(201,78,106,0.35);
+      --vignette:     #FECCD1;
+      --skeleton:     rgba(201,78,106,0.65);
+      --landmark:     #C94E6A;
+      --landmark-fill:rgba(201,78,106,0.22);
+      --shadow:       rgba(201,78,106,0.18);
+      --theme-icon:   '☀';
+      /* editorial sticker palette — soft pink / butter yellow / cream white */
+      --ink:          #E39CB0;
+      --hot:          #FF7AA8;
+      --hot-fg:       #ffffff;
+      --butter:       #FBE7A0;
+      --cream:        #FBE7A0;
+      --card:         #FFFDF6;
+      --sticker-shadow: 2px 2px 0 rgba(201,78,106,0.22);
+    }
+
+    /* white editorial theme — CORTIS / Joohoon page */
+    [data-theme="white"] {
+      --bg:           #ffffff;
+      --fg:           #0A0A0A;
+      --fg-muted:     rgba(10,10,10,0.55);
+      --fg-dim:       rgba(10,10,10,0.30);
+      --border:       rgba(10,10,10,0.10);
+      --btn-outline-border: rgba(10,10,10,0.28);
+      --btn-outline-hover:  rgba(10,10,10,0.05);
+      --btn-solid-bg: #0A0A0A;
+      --btn-solid-fg: #ffffff;
+      --btn-primary-bg: #0A0A0A;
+      --btn-primary-fg: #ffffff;
+      --vignette:     #ffffff;
+      --skeleton:     rgba(10,10,10,0.55);
+      --landmark:     #0A0A0A;
+      --landmark-fill:rgba(10,10,10,0.18);
+      --shadow:       rgba(0,0,0,0.14);
+      --ink:          #0A0A0A;
+      --hot:          #0A0A0A;
+      --hot-fg:       #ffffff;
+      --cream:        #F4F4F2;
+      --card:         #ffffff;
+      --sticker-shadow: 2px 2px 0 rgba(10,10,10,0.12);
+    }
+
+    /* ── GLOBAL ── */
+    html, body {
+      width: 100%; height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: 'Fredoka', 'PingFang SC', 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.4s, color 0.4s;
+    }
+    .cute-font { font-family: 'ZCOOL KuaiLe', 'Fredoka', 'PingFang SC', sans-serif; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 48px;
+      z-index: 100;
+      border-bottom: 1px solid var(--border);
+      transition: border-color 0.4s;
+    }
+
+    /* pink logo — tagline-badge style, uppercase */
+    .nav-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex: 0 0 auto;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--fg);
+      background: var(--cream);
+      border: 2px solid var(--ink);
+      border-radius: 100px;
+      padding: 7px 16px;
+      box-shadow: var(--sticker-shadow);
+      transition: background 0.4s, color 0.4s, box-shadow 0.4s, border-color 0.4s;
+    }
+    .nav-logo .tagline-diamond { width: 7px; height: 7px; }
+
+    /* dark logo — original minimal wordmark */
+    .nav-logo-min {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      color: var(--fg);
+      flex: 0 0 auto;
+    }
+
+    /* ── THEME VARIANTS ── */
+    .nav-variant { flex: 1; display: flex; align-items: center; }
+    [data-theme="pink"] .dark-only { display: none !important; }
+    [data-theme="dark"] .pink-only { display: none !important; }
+    /* white theme (joohoon) shows neither the pink nor dark decorative chrome */
+    [data-theme="white"] .pink-only,
+    [data-theme="white"] .dark-only { display: none !important; }
+
+    /* dark minimal nav */
+    .nav-dark { font-family: 'Inter', sans-serif; }
+    .nav-links-min {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      list-style: none;
+    }
+    .nav-links-min a {
+      color: var(--fg);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 400;
+      opacity: 0.55;
+      transition: opacity 0.18s;
+    }
+    .nav-links-min a:hover,
+    .nav-links-min a.active { opacity: 1; }
+    .btn-solid-min {
+      background: var(--btn-solid-bg);
+      color: var(--btn-solid-fg);
+      border: 1px solid var(--btn-solid-bg);
+      padding: 9px 22px;
+      border-radius: 100px;
+      font-size: 0.83rem;
+      font-weight: 500;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      transition: opacity 0.18s;
+    }
+    .btn-solid-min:hover { opacity: 0.88; }
+
+    /* dark theme — strip sticker look off shared chrome */
+    [data-theme="dark"] .btn-theme {
+      background: transparent;
+      border: 1px solid var(--btn-outline-border);
+      box-shadow: none;
+    }
+    [data-theme="dark"] .btn-theme:hover {
+      background: var(--btn-outline-hover);
+      transform: none;
+      box-shadow: none;
+    }
+    [data-theme="dark"] #cam-window {
+      border: 1px solid var(--cam-border);
+      border-radius: 14px;
+      box-shadow: 0 20px 60px var(--shadow);
+    }
+
+    .nav-links {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--fg);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+      padding: 7px 16px;
+      border: 2px solid var(--ink);
+      border-radius: 100px;
+      background: var(--card);
+      box-shadow: var(--sticker-shadow);
+      transition: transform 0.14s, box-shadow 0.14s, background 0.4s, color 0.4s;
+    }
+    .nav-links a:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 var(--ink);
+      background: var(--cream);
+    }
+    .nav-links a.active { background: var(--hot); color: var(--hot-fg); }
+
+    .nav-actions {
+      flex: 0 0 auto;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-outline {
+      border: 1px solid var(--btn-outline-border);
+      background: transparent;
+      color: var(--fg);
+      padding: 9px 22px;
+      border-radius: 100px;
+      font-size: 0.83rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color 0.18s, background 0.18s, color 0.4s;
+    }
+    .btn-outline:hover { background: var(--btn-outline-hover); }
+
+    .btn-solid {
+      background: var(--hot);
+      color: var(--hot-fg);
+      border: 2px solid var(--ink);
+      padding: 8px 22px;
+      border-radius: 100px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      font-family: 'Fredoka', 'ZCOOL KuaiLe', sans-serif;
+      cursor: pointer;
+      box-shadow: var(--sticker-shadow);
+      transition: transform 0.14s, box-shadow 0.14s, background 0.4s, color 0.4s;
+    }
+    .btn-solid:hover { transform: translate(-1px,-1px); box-shadow: 4px 4px 0 var(--ink); }
+
+    /* Theme toggle pill */
+    .btn-theme {
+      background: var(--cream);
+      border: 2px solid var(--ink);
+      color: var(--fg);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--sticker-shadow);
+      transition: transform 0.14s, box-shadow 0.14s, background 0.4s, color 0.4s;
+      flex-shrink: 0;
+    }
+    .btn-theme:hover { transform: translate(-1px,-1px); box-shadow: 4px 4px 0 var(--ink); }
+
+    /* ── HERO GRID ── */
+    .hero {
+      position: fixed;
+      inset: 0;
+      top: 64px;
+      display: grid;
+      grid-template-columns: 42fr 58fr; /* video shifted further left */
+    }
+
+    /* ── LEFT COLUMN ── */
+    .hero-left {
+      padding: 28px 40px 40px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .tagline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      align-self: flex-start;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--fg);
+      background: var(--cream);
+      border: 2px solid var(--ink);
+      border-radius: 100px;
+      padding: 6px 14px;
+      box-shadow: var(--sticker-shadow);
+      transition: background 0.4s, color 0.4s, box-shadow 0.4s;
+    }
+
+    .tagline-diamond {
+      width: 7px; height: 7px;
+      background: var(--hot);
+      transform: rotate(45deg);
+      flex-shrink: 0;
+      transition: background 0.4s;
+    }
+
+    .heading { margin-top: 30px; }
+
+    .heading-kicker {
+      font-family: 'Rahovets', 'Fredoka', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--hot);
+      margin-bottom: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .heading-kicker svg { width: 15px; height: 15px; }
+
+    .heading-display {
+      font-family: 'Balgin', 'Fredoka', sans-serif;
+      font-size: clamp(2.8rem, 5.2vw, 6rem);
+      line-height: 0.96;
+      letter-spacing: 0.005em;
+      text-transform: uppercase;
+      color: var(--fg);
+      transition: color 0.4s;
+    }
+    .heading-display em {
+      color: var(--hot);
+      font-style: normal;
+    }
+    .heading-cn {
+      font-family: 'ZCOOL KuaiLe', 'Fredoka', sans-serif;
+      font-size: clamp(1.05rem, 1.5vw, 1.55rem);
+      line-height: 1.5;
+      letter-spacing: 0.03em;
+      color: var(--fg-muted);
+      margin-top: 20px;
+      transition: color 0.4s;
+    }
+
+    /* editorial doodles — drawn stars, not emoji */
+    .doodle {
+      position: fixed;
+      z-index: 40;
+      color: #F2C63C;
+      opacity: 0.95;
+      pointer-events: none;
+      filter: drop-shadow(1.5px 1.5px 0 rgba(201,78,106,0.18));
+    }
+    .doodle.d1 { top: 110px;  left: 42%;  width: 26px; transform: rotate(-10deg); }
+    .doodle.d2 { bottom: 120px; left: 38%; width: 20px; transform: rotate(12deg); }
+    .doodle.d3 { top: 44%;    right: 38px; width: 22px; transform: rotate(6deg); }
+    .doodle.d4 { top: 26%;    left: 33%;  width: 16px; transform: rotate(14deg); }
+    .doodle.d5 { top: 74%;    left: 30%;  width: 24px; transform: rotate(-6deg); }
+    .doodle.d6 { bottom: 70px; right: 43%; width: 18px; transform: rotate(10deg); }
+    .doodle.d7 { top: 180px;  right: 45%; width: 20px; transform: rotate(-14deg); }
+    .doodle.d8 { top: 58%;    left: 4%;   width: 18px; transform: rotate(8deg); }
+    .doodle.d9 { bottom: 26%; right: 3%;  width: 26px; transform: rotate(-8deg); }
+    .doodle.d10{ top: 90px;   right: 33%; width: 15px; transform: rotate(18deg); }
+
+    .hero-bottom {
+      display: flex;
+      align-items: flex-end;
+      margin-top: auto;
+    }
+
+    .hero-bottom-spacer { flex: 0 0 400px; }
+
+    .hero-bottom-content {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .subtitle {
+      font-size: 0.92rem;
+      line-height: 1.7;
+      color: var(--fg-muted);
+      white-space: nowrap;
+      transition: color 0.4s;
+    }
+
+    .subtitle strong {
+      color: var(--fg);
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--hot);
+      color: var(--hot-fg);
+      border: 2px solid var(--ink);
+      padding: 13px 30px;
+      border-radius: 100px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      font-family: 'Fredoka', 'ZCOOL KuaiLe', sans-serif;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: var(--sticker-shadow);
+      white-space: nowrap;
+      transition: transform 0.16s, box-shadow 0.16s, background 0.4s, color 0.4s;
+      align-self: flex-start;
+    }
+    .btn-primary:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--ink); }
+
+    /* ── HERO CONTENT VARIANTS ── */
+    .hero-content { display: flex; flex-direction: column; height: 100%; }
+
+    /* dark minimal hero (original UI) */
+    .hero-dark { font-family: 'Inter', sans-serif; }
+    .tagline-min {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--fg-muted);
+    }
+    .tagline-min .tagline-diamond { background: var(--fg); opacity: 0.7; }
+    .tagline-min em { font-style: italic; }
+    .heading-min { margin-top: 36px; flex: 1; }
+    .heading-min-sans {
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(2.6rem, 4.4vw, 5.2rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+      color: var(--fg);
+    }
+    .heading-min-serif {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.6rem, 4.4vw, 5.2rem);
+      font-style: italic;
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: var(--fg);
+    }
+    .subtitle-min {
+      font-size: 0.88rem;
+      line-height: 1.7;
+      color: var(--fg-muted);
+      max-width: 300px;
+    }
+    .subtitle-min strong { color: var(--fg); font-weight: 600; }
+    .btn-primary-min {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-fg);
+      border: none;
+      padding: 13px 30px;
+      border-radius: 100px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      font-family: 'Inter', sans-serif;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.2s;
+      align-self: flex-start;
+    }
+    .btn-primary-min:hover { transform: scale(1.02); opacity: 0.9; }
+
+    /* ── RIGHT COLUMN — VIDEO ── */
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+    }
+    [data-theme="dark"] .hero-right { background: #000; }
+
+    .reel-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      will-change: contents;
+    }
+    [data-theme="dark"] #reel-dark { mix-blend-mode: screen; }
+
+    #reel-dark  { display: block; }
+    #reel-pink  { display: none; }
+    [data-theme="pink"] #reel-dark { display: none; }
+    [data-theme="pink"] #reel-pink { display: block; }
+
+    /* vignette — left edge fades into bg */
+    .hero-right::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 100px;
+      background: linear-gradient(to right, var(--vignette), transparent);
+      z-index: 1;
+      pointer-events: none;
+      transition: background 0.4s;
+    }
+
+    /* ── FLOATING WEBCAM WINDOW ── */
+    #cam-window {
+      position: fixed;
+      bottom: 40px;
+      left: 48px;
+      width: 360px;
+      background: var(--cam-bg);
+      border: 2px solid var(--ink);
+      border-radius: 20px;
+      overflow: hidden;
+      z-index: 300;
+      user-select: none;
+      box-shadow: 5px 5px 0 var(--ink), 0 20px 50px var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: background 0.4s, border-color 0.4s, box-shadow 0.4s;
+    }
+
+    #cam-header {
+      background: var(--cam-header);
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: grab;
+      border-bottom: 1px solid var(--cam-border);
+      flex-shrink: 0;
+      transition: background 0.4s;
+    }
+    #cam-header:active { cursor: grabbing; }
+
+    .cam-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #6b7280;
+      flex-shrink: 0;
+      transition: background 0.3s;
+    }
+
+    #gesture-label {
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--fg-muted);
+      transition: color 0.4s;
+    }
+
+    #cam-body {
+      position: relative;
+      flex: 1;
+      min-height: 210px;
+      transform: scaleX(-1);
+    }
+
+    #webcam-video {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    #skeleton-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+    }
+
+    .cam-hint {
+      padding: 6px 12px 8px;
+      font-size: 0.6rem;
+      color: var(--cam-hint);
+      letter-spacing: 0.05em;
+      flex-shrink: 0;
+      border-top: 1px solid var(--cam-border);
+      transition: color 0.4s, border-color 0.4s;
+    }
+
+    #resize-handle {
+      position: absolute;
+      bottom: 0; right: 0;
+      width: 18px; height: 18px;
+      cursor: se-resize;
+      z-index: 10;
+    }
+    #resize-handle::before,
+    #resize-handle::after {
+      content: '';
+      position: absolute;
+      background: var(--cam-grip);
+      border-radius: 1px;
+      transition: background 0.4s;
+    }
+    #resize-handle::before { right:3px; bottom:7px; width:10px; height:1.5px; transform:rotate(-45deg); }
+    #resize-handle::after  { right:3px; bottom:3px; width:6px;  height:1.5px; transform:rotate(-45deg); }
+
+    /* ── PAGE VISIBILITY ──────────────────────────────────────────────────── */
+    /* noir + fofo share the hero (dark/pink variants gated by data-theme);
+       croissant and joohoon are their own stages. Each block shows only on its
+       page(s); hiding the others preserves each element's natural display. */
+    [data-page="croissant"] .fofo-page,
+    [data-page="joohoon"]   .fofo-page      { display: none !important; }
+
+    [data-page="noir"]      .croissant-page,
+    [data-page="fofo"]      .croissant-page,
+    [data-page="joohoon"]   .croissant-page { display: none !important; }
+
+    [data-page="noir"]      .joohoon-page,
+    [data-page="fofo"]      .joohoon-page,
+    [data-page="croissant"] .joohoon-page   { display: none !important; }
+
+    /* scroll-driven page — no hand control, so hide the webcam window */
+    [data-page="joohoon"] #cam-window { display: none !important; }
+
+    /* ── PAGE-SWITCHER DROPDOWN (replaces theme button) ───────────────────── */
+    .page-switcher { position: relative; flex: 0 0 auto; }
+    .ps-trigger {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 100px;
+      background: var(--cream);
+      border: 2px solid var(--ink);
+      color: var(--fg);
+      cursor: pointer;
+      box-shadow: var(--sticker-shadow);
+      transition: transform 0.14s, box-shadow 0.14s, background 0.4s, color 0.4s, border-color 0.4s;
+    }
+    .ps-trigger:hover { transform: translate(-1px,-1px); box-shadow: 4px 4px 0 var(--ink); }
+    .ps-ico { width: 22px; height: 22px; flex-shrink: 0; display: block; }
+    .ps-caret { width: 11px; height: 11px; opacity: 0.55; transition: transform 0.2s; }
+    .page-switcher.open .ps-caret { transform: rotate(180deg); }
+
+    .ps-menu {
+      position: absolute;
+      top: 48px; right: 0;
+      min-width: 184px;
+      background: var(--card);
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      box-shadow: var(--sticker-shadow), 0 16px 40px var(--shadow);
+      padding: 6px;
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+      z-index: 400;
+    }
+    .page-switcher.open .ps-menu { display: flex; }
+
+    .ps-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      width: 100%;
+      padding: 9px 11px;
+      border: none;
+      border-radius: 11px;
+      background: transparent;
+      color: var(--fg);
+      font-family: 'Fredoka', 'PingFang SC', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .ps-item:hover { background: var(--cream); }
+    .ps-item.active { background: var(--hot); color: var(--hot-fg); }
+    .ps-item .ps-ico { width: 24px; height: 24px; }
+
+    /* dark theme — strip the sticker look off switcher chrome */
+    [data-theme="dark"] .ps-trigger {
+      background: transparent;
+      border: 1px solid var(--btn-outline-border);
+      box-shadow: none;
+    }
+    [data-theme="dark"] .ps-trigger:hover {
+      background: var(--btn-outline-hover);
+      transform: none;
+      box-shadow: none;
+    }
+    [data-theme="dark"] .ps-menu {
+      border: 1px solid var(--cam-border);
+      border-radius: 14px;
+      box-shadow: 0 16px 44px var(--shadow);
+    }
+    [data-theme="dark"] .ps-item:hover { background: rgba(255,255,255,0.06); }
+
+    /* ── CROISSANT PAGE (black theme, food) ───────────────────────────────── */
+    .croissant-nav {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      font-family: 'Inter', sans-serif;
+    }
+    .cr-logo {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      font-family: 'Balgin', 'Inter', sans-serif;
+      font-size: 1.02rem;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--fg);
+    }
+    .cr-logo span { color: var(--hot); }
+
+    .croissant-stage {
+      position: fixed;
+      inset: 0;
+      top: 64px;
+      overflow: hidden;
+      background: #000;
+    }
+    #reel-croissant {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      will-change: contents;
+    }
+    /* left scrim so the type stays legible over the video */
+    .cr-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        linear-gradient(to right, rgba(0,0,0,0.86) 0%, rgba(0,0,0,0.55) 30%, rgba(0,0,0,0) 62%),
+        linear-gradient(to top, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0) 40%);
+    }
+
+    .cr-left {
+      position: absolute;
+      z-index: 2;
+      top: 0; bottom: 0; left: 0;
+      width: min(60%, 720px);
+      padding: 78px 40px 40px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;   /* title group sits toward the top */
+      pointer-events: none;
+    }
+    .cr-left > * { pointer-events: auto; }
+    /* subline + CTA drop into a lower group, near the bottom */
+    .cr-bottom { margin-top: auto; margin-bottom: 9vh; }
+
+    .cr-kicker {
+      font-family: 'Rahovets', 'Fredoka', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--hot);
+      margin-bottom: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      align-self: flex-start;
+    }
+    .cr-kicker svg { width: 18px; height: 18px; }
+
+    .cr-display {
+      font-family: 'Balgin', 'Fredoka', sans-serif;
+      font-size: clamp(3rem, 6.4vw, 7.2rem);
+      line-height: 0.94;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+    .cr-slogan {
+      font-family: 'Balgin', 'Fredoka', sans-serif;
+      font-size: clamp(1rem, 1.75vw, 1.7rem);
+      line-height: 1.15;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+      margin-top: 24px;
+      color: rgba(255,255,255,0.92);
+      white-space: nowrap;   /* keep "Flaky. Buttery. Alive." on one line */
+    }
+    .cr-slogan em { color: var(--hot); font-style: normal; }
+    .cr-sub {
+      font-family: 'Fredoka', 'PingFang SC', sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.55);
+      margin-top: 20px;
+      max-width: 360px;
+    }
+    .cr-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      align-self: flex-start;
+      margin-top: 30px;
+      background: var(--hot);
+      color: #fff;
+      border: none;
+      padding: 13px 30px;
+      border-radius: 100px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.16s, box-shadow 0.16s;
+      box-shadow: 0 8px 24px rgba(255,77,141,0.35);
+    }
+    .cr-cta:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(255,77,141,0.45); }
+
+    /* cam window docks hard into the bottom-right corner on the croissant page
+       (covers the video's corner watermark) */
+    [data-page="croissant"] #cam-window {
+      left: auto;
+      right: 0;
+      bottom: 0;
+    }
+
+    /* ── JOOHOON PAGE (white theme, scroll-scrub video) ───────────────────── */
+    .joohoon-nav {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* page is locked under the fixed nav — no native scroll. The wheel drives
+       the video directly, so the page never moves; scrolling only scrubs. */
+    .joohoon-scroll {
+      position: fixed;
+      inset: 0;
+      top: 64px;
+      overflow: hidden;
+      background: var(--bg);
+      overscroll-behavior: none;
+      touch-action: none;
+    }
+    .joohoon-hero {
+      position: absolute;
+      inset: 0;
+      background: var(--bg);
+      overflow: hidden;
+      z-index: 1;
+    }
+    #reel-joohoon {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center top;  /* top of the clip flush under the nav */
+      will-change: contents;
+    }
+    .joohoon-spacer { height: 460vh; }
+
+    /* white scrim on the left keeps the dark text legible over the video */
+    .jh-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(to right,
+        rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.62) 24%, rgba(255,255,255,0) 52%);
+    }
+
+    .joohoon-text {
+      position: absolute;
+      z-index: 2;
+      left: 0; top: 0;
+      width: min(52%, 600px);
+      height: 50%;                 /* sit in the upper half (sky) */
+      padding: 28px 40px 0 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start; /* anchored to the top-left */
+      gap: 3px;
+      color: #fff;
+      text-shadow: 0 1px 16px rgba(0,0,0,0.38);
+    }
+    .jh-kicker {
+      font-family: 'Rahovets', 'Fredoka', sans-serif;
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.85);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .jh-kicker .dot { width: 6px; height: 6px; background: #fff; border-radius: 50%; }
+    .jh-display {
+      font-family: 'Balgin', 'Fredoka', sans-serif;
+      font-size: clamp(2rem, 3.6vw, 3.6rem);
+      line-height: 0.94;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+    .jh-hanja {
+      font-family: 'Fredoka', 'PingFang SC', sans-serif;
+      font-size: clamp(0.9rem, 1.1vw, 1.1rem);
+      color: #fff;
+      margin-top: 12px;
+      letter-spacing: 0.02em;
+    }
+    /* magazine-collage labels scattered around the centre, over the video.
+       Chunky rotated stickers — yellow w/ navy text, or blue w/ white text —
+       that pop in one at a time as the scroll passes each threshold. */
+    .jh-tag {
+      position: absolute;
+      z-index: 4;
+      font-family: 'Fredoka', 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: clamp(1rem, 1.9vw, 1.85rem);
+      letter-spacing: 0.005em;
+      padding: 5px 18px;
+      border: 3px solid;
+      border-radius: 9px;
+      white-space: nowrap;
+      opacity: 0;
+      transform: rotate(var(--rot, 0deg)) scale(0.65);
+      transition: opacity 0.3s ease, transform 0.5s cubic-bezier(.2,1.35,.4,1);
+      pointer-events: none;
+    }
+    .jh-tag.show { opacity: 1; transform: rotate(var(--rot, 0deg)) scale(1); }
+    .jh-tag--yellow {
+      background: #FFE500; color: #1B2FA0;
+      border-color: #1B2FA0; box-shadow: 3px 3px 0 #1B2FA0;
+    }
+    .jh-tag--blue {
+      background: #2438C4; color: #ffffff;
+      border-color: #0A0A0A; box-shadow: 3px 3px 0 #0A0A0A;
+    }
+
+    /* yellow five-point star confetti scattered over the page */
+    .jh-star {
+      position: absolute;
+      z-index: 3;
+      fill: #FFD400;
+      stroke: #000;
+      stroke-width: 1.3;
+      paint-order: stroke;
+      filter: drop-shadow(1.5px 1.5px 0 rgba(0,0,0,0.22));
+      pointer-events: none;
+      animation: jhTwinkle 3.2s ease-in-out infinite;
+    }
+    @keyframes jhTwinkle { 0%,100%{opacity:.95} 50%{opacity:.5} }
+    .jh-note {
+      font-family: 'Fredoka', 'PingFang SC', sans-serif;
+      font-size: 0.78rem;
+      line-height: 1.65;
+      color: rgba(255,255,255,0.82);
+      margin-top: 18px;
+      max-width: 300px;
+    }
+    /* scroll-to-play indicator — pinned to the top-centre of the frame, white,
+       with a real fill that tracks scroll progress */
+    .jh-scrollhint {
+      position: absolute;
+      top: 20px; left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 0.64rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #fff;
+      text-shadow: 0 1px 8px rgba(0,0,0,0.4);
+      white-space: nowrap;
+    }
+    .jh-progress {
+      position: relative;
+      width: 140px; height: 3px;
+      background: rgba(255,255,255,0.4);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .jh-progress-fill {
+      position: absolute; left: 0; top: 0; bottom: 0;
+      width: 0%;
+      background: #FFE500;
+    }
+
+    @media (max-width: 720px) {
+      .joohoon-text { width: 100%; height: auto; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <!-- PINK: editorial -->
+  <div class="nav-variant nav-pink pink-only fofo-page">
+    <div class="nav-logo"><span class="tagline-diamond"></span>fofocode</div>
+    <ul class="nav-links">
+      <li><a href="https://fofobooth.cc" target="_blank" rel="noopener">fofobooth</a></li>
+      <li><a href="https://fofohub.cc" target="_blank" rel="noopener">fofohub</a></li>
+      <li><a href="https://fofobooth.cc/study" target="_blank" rel="noopener">fofocode</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-solid">Say Hi</button>
+    </div>
+  </div>
+
+  <!-- DARK: original minimal -->
+  <div class="nav-variant nav-dark dark-only fofo-page">
+    <div class="nav-logo-min">FOFOCODE</div>
+    <ul class="nav-links-min">
+      <li><a href="#" class="active">Home</a></li>
+      <li><a href="#">Work</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-outline">See My Work</button>
+      <button class="btn-solid-min">Say Hello</button>
+    </div>
+  </div>
+
+  <!-- CROISSANT: food nav (black theme) -->
+  <div class="nav-variant croissant-nav croissant-page">
+    <div class="cr-logo">fofo<span>bakery</span></div>
+    <ul class="nav-links-min">
+      <li><a href="#" class="active">the menu</a></li>
+      <li><a href="#">fresh daily</a></li>
+      <li><a href="#">origin</a></li>
+      <li><a href="#">visit</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-solid-min">order</button>
+    </div>
+  </div>
+
+  <!-- JOOHOON: CORTIS nav (white theme) -->
+  <div class="nav-variant joohoon-nav joohoon-page">
+    <div class="cr-logo">CORTIS</div>
+    <ul class="nav-links-min">
+      <li><a href="#" class="active">profile</a></li>
+      <li><a href="#">music</a></li>
+      <li><a href="#">gallery</a></li>
+      <li><a href="#">about</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-solid-min">follow</button>
+    </div>
+  </div>
+
+  <!-- SHARED: page-switcher dropdown -->
+  <div class="page-switcher" id="page-switcher">
+    <button class="ps-trigger" id="ps-trigger" aria-haspopup="true" aria-expanded="false" title="Switch page">
+      <span id="ps-current-ico" aria-hidden="true"></span>
+      <svg class="ps-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <div class="ps-menu" id="ps-menu" role="menu">
+      <button class="ps-item" role="menuitem" data-target="noir">
+        <span class="ps-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path fill="#B8C0D0" d="M20.5 14.8A8 8 0 0 1 9.2 3.5 8 8 0 1 0 20.5 14.8z"/><circle cx="17" cy="6" r="1.3" fill="#F2C63C"/></svg>
+        </span>
+        fofocode
+      </button>
+      <button class="ps-item" role="menuitem" data-target="fofo">
+        <span class="ps-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><g fill="#FF7AA8"><ellipse cx="12" cy="6.2" rx="2.5" ry="3.9"/><ellipse cx="12" cy="6.2" rx="2.5" ry="3.9" transform="rotate(72 12 12)"/><ellipse cx="12" cy="6.2" rx="2.5" ry="3.9" transform="rotate(144 12 12)"/><ellipse cx="12" cy="6.2" rx="2.5" ry="3.9" transform="rotate(216 12 12)"/><ellipse cx="12" cy="6.2" rx="2.5" ry="3.9" transform="rotate(288 12 12)"/></g><circle cx="12" cy="12" r="2.6" fill="#F2C63C"/></svg>
+        </span>
+        fofocode pink
+      </button>
+      <button class="ps-item" role="menuitem" data-target="croissant">
+        <span class="ps-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path fill="#D9A15B" d="M3.5 17.6c-.86.28-1.6-.6-1.12-1.36l2.2-3.5C4.02 8.8 7.2 5.4 12 5.4s7.98 3.4 7.42 7.34l2.2 3.5c.48.76-.26 1.64-1.12 1.36l-3.86-1.24c-1.06.66-2.5 1-4.64 1s-3.58-.34-4.64-1L3.5 17.6z"/><path fill="#B77E38" d="M8.2 8.1c.9 1.9.9 4.2 0 6.9m3.8-8.1v9m3.8-7.8c-.9 1.9-.9 4.2 0 6.9" stroke="#B77E38" stroke-width="1.1" fill="none" stroke-linecap="round"/></svg>
+        </span>
+        croissant
+      </button>
+      <button class="ps-item" role="menuitem" data-target="joohoon">
+        <span class="ps-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11" rx="3" fill="#6E7681"/><path d="M6 11a6 6 0 0 0 12 0" fill="none" stroke="#6E7681" stroke-width="1.8" stroke-linecap="round"/><line x1="12" y1="17.2" x2="12" y2="21" stroke="#6E7681" stroke-width="1.8" stroke-linecap="round"/><line x1="8.6" y1="21" x2="15.4" y2="21" stroke="#6E7681" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </span>
+        joohoon
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- editorial star doodles (pink only) -->
+<svg class="doodle d1 pink-only" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.6 8.4L23 9.2l-6.7 5.2L18.7 23 12 18l-6.7 5 2.4-8.6L1 9.2l8.4-.8z"></path></svg>
+<svg class="doodle d2 pink-only" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.6 8.4L23 9.2l-6.7 5.2L18.7 23 12 18l-6.7 5 2.4-8.6L1 9.2l8.4-.8z"></path></svg>
+<svg class="doodle d3 pink-only" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.6 8.4L23 9.2l-6.7 5.2L18.7 23 12 18l-6.7 5 2.4-8.6L1 9.2l8.4-.8z"></path></svg>
+<svg class="doodle d4 pink-only" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.6 8.4L23 9.2l-6.7 5.2L18.7 23 12 18l-6.7 5 2.4-8.6L1 9.2l8.4-.8z"></path></svg>
+<svg class="doodle d5 pink-only" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.6 8.4L23 9.2l-6.7 5.2L18.7 23 12 18l-6.7 5 2.4-8.6L1 9.2l8.4-.8z"></path></svg>
+<svg class="doodle d6 pink-only" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.6 8.4L23 9.2l-6.7 5.2L18.7 23 12 18l-6.7 5 2.4-8.6L1 9.2l8.4-.8z"></path></svg>
+<svg class="doodle d7 pink-only" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.6 8.4L23 9.2l-6.7 5.2L18.7 23 12 18l-6.7 5 2.4-8.6L1 9.2l8.4-.8z"></path></svg>
+<svg class="doodle d8 pink-only" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.6 8.4L23 9.2l-6.7 5.2L18.7 23 12 18l-6.7 5 2.4-8.6L1 9.2l8.4-.8z"></path></svg>
+<svg class="doodle d9 pink-only" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.6 8.4L23 9.2l-6.7 5.2L18.7 23 12 18l-6.7 5 2.4-8.6L1 9.2l8.4-.8z"></path></svg>
+<svg class="doodle d10 pink-only" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.6 8.4L23 9.2l-6.7 5.2L18.7 23 12 18l-6.7 5 2.4-8.6L1 9.2l8.4-.8z"></path></svg>
+
+<!-- ── HERO ── -->
+<div class="hero fofo-page">
+
+  <div class="hero-left">
+    <!-- PINK: editorial -->
+    <div class="hero-content pink-only">
+      <div class="heading">
+        <div class="heading-kicker">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.6 8.4L23 9.2l-6.7 5.2L18.7 23 12 18l-6.7 5 2.4-8.6L1 9.2l8.4-.8z"></path></svg>
+          Daily Vibecoding
+        </div>
+        <div class="heading-display">Digital<br><em>Origami</em></div>
+        <div class="heading-cn">AI · vibecode · K-pop lover · 3D modeling lover.</div>
+      </div>
+
+      <div class="hero-bottom">
+        <div class="hero-bottom-spacer"></div>
+        <div class="hero-bottom-content">
+          <p class="subtitle">
+            one day one <strong>creative</strong> website
+          </p>
+          <a class="btn-primary" href="https://fofobooth.cc/study" target="_blank" rel="noopener">get prompt →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- DARK: original minimal -->
+    <div class="hero-content hero-dark dark-only">
+      <div class="tagline-min">
+        <span class="tagline-diamond"></span>
+        OPC · AI · vibecode · K-pop lover · <em>3D modeling lover</em>
+      </div>
+
+      <div class="heading-min">
+        <div class="heading-min-sans">Crafting digital<br>experiences,</div>
+        <div class="heading-min-serif">one fold at a time.</div>
+      </div>
+
+      <div class="hero-bottom">
+        <div class="hero-bottom-spacer"></div>
+        <div class="hero-bottom-content">
+          <p class="subtitle-min">
+            <strong>AI</strong> · vibecode · K-pop lover · 3D modeling lover.
+          </p>
+          <a class="btn-primary-min" href="https://fofobooth.cc/study" target="_blank" rel="noopener">get prompt →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <video class="reel-video" muted="" playsinline="" preload="auto" id="reel-dark">
+      <source src="fofo.mov" type="video/mp4">
+    </video>
+    <video class="reel-video" muted="" playsinline="" preload="auto" id="reel-pink">
+      <source src="fofo_pink.mov" type="video/mp4">
+    </video>
+  </div>
+
+</div>
+
+<!-- ── CROISSANT STAGE (food page) ── -->
+<div class="croissant-stage croissant-page">
+  <video id="reel-croissant" class="reel-video" muted="" playsinline="" preload="auto">
+    <source src="牛角包.mp4" type="video/mp4">
+  </video>
+  <div class="cr-scrim"></div>
+  <div class="cr-left">
+    <div class="cr-top">
+      <div class="cr-kicker">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.6 8.4L23 9.2l-6.7 5.2L18.7 23 12 18l-6.7 5 2.4-8.6L1 9.2l8.4-.8z"></path></svg>
+        Baked Fresh Daily
+      </div>
+      <div class="cr-display">Croissant</div>
+      <div class="cr-slogan">Flaky. <em>Buttery.</em> Alive.</div>
+    </div>
+    <div class="cr-bottom">
+      <p class="cr-sub">Close your hand and it folds shut. Open it and the croissant bursts wide — spread your fingers, and watch it bloom.</p>
+      <a class="cr-cta" href="#">order now →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ── JOOHOON STAGE (CORTIS · scroll-scrub video) ── -->
+<div class="joohoon-page joohoon-scroll" id="joohoon-scroll">
+  <div class="joohoon-hero">
+    <video id="reel-joohoon" muted="" playsinline="" preload="auto">
+      <source src="johoon.mp4" type="video/mp4">
+    </video>
+    <!-- yellow star confetti -->
+    <svg class="jh-star" style="top:9%;  left:6%;   width:26px; transform:rotate(-12deg); animation-delay:0s"    viewBox="0 0 24 24"><path d="M12 0l2.6 8.4L23 9.2l-6.7 5.2L18.7 23 12 18l-6.7 5 2.4-8.6L1 9.2l8.4-.8z"></path></svg>
+    <svg class="jh-star" style="top:15%; left:39%;  width:19px; transform:rotate(10deg);  animation-delay:.5s"   viewBox="0 0 24 24"><path d="M12 0l2.6 8.4L23 9.2l-6.7 5.2L18.7 23 12 18l-6.7 5 2.4-8.6L1 9.2l8.4-.8z"></path></svg>
+    <svg class="jh-star" style="top:10%; right:12%; width:30px; transform:rotate(6deg);   animation-delay:1s"    viewBox="0 0 24 24"><path d="M12 0l2.6 8.4L23 9.2l-6.7 5.2L18.7 23 12 18l-6.7 5 2.4-8.6L1 9.2l8.4-.8z"></path></svg>
+    <svg class="jh-star" style="top:45%; right:7%;  width:24px; transform:rotate(-8deg);  animation-delay:1.6s"  viewBox="0 0 24 24"><path d="M12 0l2.6 8.4L23 9.2l-6.7 5.2L18.7 23 12 18l-6.7 5 2.4-8.6L1 9.2l8.4-.8z"></path></svg>
+    <svg class="jh-star" style="bottom:13%; right:19%; width:28px; transform:rotate(12deg); animation-delay:.8s" viewBox="0 0 24 24"><path d="M12 0l2.6 8.4L23 9.2l-6.7 5.2L18.7 23 12 18l-6.7 5 2.4-8.6L1 9.2l8.4-.8z"></path></svg>
+    <svg class="jh-star" style="bottom:9%;  left:33%;  width:17px; transform:rotate(-6deg); animation-delay:2.1s" viewBox="0 0 24 24"><path d="M12 0l2.6 8.4L23 9.2l-6.7 5.2L18.7 23 12 18l-6.7 5 2.4-8.6L1 9.2l8.4-.8z"></path></svg>
+    <svg class="jh-star" style="top:71%; left:3.5%; width:22px; transform:rotate(8deg);   animation-delay:1.3s"  viewBox="0 0 24 24"><path d="M12 0l2.6 8.4L23 9.2l-6.7 5.2L18.7 23 12 18l-6.7 5 2.4-8.6L1 9.2l8.4-.8z"></path></svg>
+    <svg class="jh-star" style="top:31%; right:31%; width:15px; transform:rotate(14deg);  animation-delay:.3s"   viewBox="0 0 24 24"><path d="M12 0l2.6 8.4L23 9.2l-6.7 5.2L18.7 23 12 18l-6.7 5 2.4-8.6L1 9.2l8.4-.8z"></path></svg>
+    <!-- collage labels — pop in one at a time on scroll, around the centre -->
+    <span class="jh-tag jh-tag--yellow" data-at="0.10" style="top:35%; left:27%; --rot:-6deg">Songwriter</span>
+    <span class="jh-tag jh-tag--blue"   data-at="0.32" style="top:26%; right:20%; --rot:4deg">Choreographer</span>
+    <span class="jh-tag jh-tag--yellow" data-at="0.54" style="top:62%; left:23%; --rot:5deg">Creator</span>
+    <span class="jh-tag jh-tag--blue"   data-at="0.76" style="top:70%; right:29%; --rot:-4deg">ISFP</span>
+    <div class="jh-scrollhint"><span class="jh-progress"><span class="jh-progress-fill" id="jh-progress-fill"></span></span>scroll to play</div>
+    <div class="joohoon-text">
+      <div class="jh-kicker"><span class="dot"></span>CORTIS · 코르티스</div>
+      <div class="jh-display">Juhoon</div>
+      <div class="jh-hanja">김주훈 · 金主训 · Kim Juhoon</div>
+      <p class="jh-note">One-fifth of BigHit Music's young creator crew — colour outside the lines. Born 2008.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ── FLOATING WEBCAM ── -->
+<div id="cam-window">
+  <div id="cam-header">
+    <span class="cam-dot" id="cam-dot" style="background: rgb(107, 114, 128);"></span>
+    <span id="gesture-label">NO HAND · PAUSED</span>
+  </div>
+  <div id="cam-body">
+    <video id="webcam-video" autoplay="" playsinline="" muted=""></video>
+    <canvas id="skeleton-canvas" width="356" height="267"></canvas>
+  </div>
+  <div class="cam-hint">try making a fist in front of the camera</div>
+  <div id="resize-handle"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+
+<script>
+// ── PAGE SWITCHER (dropdown) ──────────────────────────────────────────────────
+const html          = document.documentElement;
+const pageSwitcher  = document.getElementById('page-switcher');
+const psTrigger     = document.getElementById('ps-trigger');
+const psMenu        = document.getElementById('ps-menu');
+const psCurrentIco  = document.getElementById('ps-current-ico');
+const psItems       = [...psMenu.querySelectorAll('.ps-item')];
+const camHint       = document.querySelector('.cam-hint');
+
+// each page carries its own theme tokens (noir + croissant reuse the dark palette)
+const PAGE_THEME = { noir: 'dark', fofo: 'pink', croissant: 'dark', joohoon: 'white' };
+
+function iconFor(target) {
+  const it = psItems.find(i => i.dataset.target === target);
+  return it ? it.querySelector('.ps-ico').innerHTML : '';
+}
+function updateHint(target) {
+  if (!camHint) return;
+  camHint.textContent = target === 'croissant'
+    ? 'close your fist to fold it shut · open your hand to burst'
+    : 'try making a fist in front of the camera';
+}
+function openMenu()  { pageSwitcher.classList.add('open');    psTrigger.setAttribute('aria-expanded', 'true'); }
+function closeMenu() { pageSwitcher.classList.remove('open'); psTrigger.setAttribute('aria-expanded', 'false'); }
+
+function setPage(target) {
+  if (!PAGE_THEME[target]) return;
+  const prev = activeReel();
+  html.dataset.page  = target;
+  html.dataset.theme = PAGE_THEME[target];
+
+  psItems.forEach(it => it.classList.toggle('active', it.dataset.target === target));
+  psCurrentIco.innerHTML = iconFor(target);
+
+  // drop any dragged/resized inline geometry so the CSS docking side applies
+  ['top', 'left', 'right', 'bottom', 'width', 'height'].forEach(p => camWindow.style[p] = '');
+
+  // entering the scroll page: start at the top / first frame
+  if (target === 'joohoon') {
+    const js = document.getElementById('joohoon-scroll');
+    if (js) js.scrollTop = 0;
+    joohoonProgress = 0;
+  }
+
+  // carry the scrub ratio across to the newly-active reel
+  const ratio = prev && prev.duration ? prev.currentTime / prev.duration : 0;
+  const nxt = activeReel();
+  if (nxt && nxt.duration && !isNaN(nxt.duration)) nxt.currentTime = ratio * nxt.duration;
+
+  updateHint(target);
+  closeMenu();
+}
+
+psTrigger.addEventListener('click', e => {
+  e.stopPropagation();
+  pageSwitcher.classList.contains('open') ? closeMenu() : openMenu();
+});
+psItems.forEach(it => it.addEventListener('click', () => setPage(it.dataset.target)));
+document.addEventListener('click', e => { if (!pageSwitcher.contains(e.target)) closeMenu(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+
+// initial switcher state = current page (fofo)
+psItems.forEach(it => it.classList.toggle('active', it.dataset.target === html.dataset.page));
+psCurrentIco.innerHTML = iconFor(html.dataset.page);
+updateHint(html.dataset.page);
+
+// ── DRAGGABLE CAM WINDOW ──────────────────────────────────────────────────────
+const camWindow    = document.getElementById('cam-window');
+const camHeader    = document.getElementById('cam-header');
+const resizeHandle = document.getElementById('resize-handle');
+
+let dragging = false, dragOffX = 0, dragOffY = 0;
+
+camHeader.addEventListener('mousedown', e => {
+  dragging = true;
+  const r = camWindow.getBoundingClientRect();
+  dragOffX = e.clientX - r.left;
+  dragOffY = e.clientY - r.top;
+  camWindow.style.bottom = 'auto';
+  camWindow.style.right  = 'auto';
+  camWindow.style.top    = r.top  + 'px';
+  camWindow.style.left   = r.left + 'px';
+  e.preventDefault();
+});
+
+let resizing = false, resizeStartX = 0, resizeStartY = 0, resizeStartW = 0, resizeStartH = 0;
+
+resizeHandle.addEventListener('mousedown', e => {
+  e.stopPropagation();
+  resizing     = true;
+  resizeStartX = e.clientX;
+  resizeStartY = e.clientY;
+  resizeStartW = camWindow.offsetWidth;
+  resizeStartH = camWindow.offsetHeight;
+  const r = camWindow.getBoundingClientRect();
+  camWindow.style.bottom = 'auto';
+  camWindow.style.right  = 'auto';
+  camWindow.style.top    = r.top  + 'px';
+  camWindow.style.left   = r.left + 'px';
+  e.preventDefault();
+});
+
+document.addEventListener('mousemove', e => {
+  if (dragging) {
+    camWindow.style.left = (e.clientX - dragOffX) + 'px';
+    camWindow.style.top  = (e.clientY - dragOffY) + 'px';
+  }
+  if (resizing) {
+    camWindow.style.width  = Math.max(200, resizeStartW + (e.clientX - resizeStartX)) + 'px';
+    camWindow.style.height = Math.max(160, resizeStartH + (e.clientY - resizeStartY)) + 'px';
+  }
+});
+
+document.addEventListener('mouseup', () => { dragging = false; resizing = false; });
+
+// ── CANVAS SYNC ───────────────────────────────────────────────────────────────
+const skeletonCanvas = document.getElementById('skeleton-canvas');
+const ctx = skeletonCanvas.getContext('2d');
+function syncCanvas() {
+  skeletonCanvas.width  = skeletonCanvas.offsetWidth;
+  skeletonCanvas.height = skeletonCanvas.offsetHeight;
+}
+new ResizeObserver(syncCanvas).observe(skeletonCanvas);
+syncCanvas();
+
+// ── HAND → VIDEO POSITION (direct mapping) ───────────────────────────────────
+const reelDark      = document.getElementById('reel-dark');
+const reelPinkEl    = document.getElementById('reel-pink');
+const reelCroissant = document.getElementById('reel-croissant');
+const reelJoohoon   = document.getElementById('reel-joohoon');
+const webcamVideo   = document.getElementById('webcam-video');
+
+function activeReel() {
+  if (html.dataset.page === 'croissant') return reelCroissant;
+  return html.dataset.theme === 'pink' ? reelPinkEl : reelDark;
+}
+const gestureLabel = document.getElementById('gesture-label');
+const camDot       = document.getElementById('cam-dot');
+
+function handOpenness(lm) {
+  const refDist = Math.hypot(lm[9].x - lm[0].x, lm[9].y - lm[0].y) || 0.1;
+  const fingers = [[8,6],[12,10],[16,14],[20,18]];
+  let sum = 0;
+  for (const [tip, pip] of fingers) {
+    sum += Math.max(0, Math.min(1, (lm[pip].y - lm[tip].y) / refDist * 3.5));
+  }
+  return sum / 4; // 0=fist(end), 1=open(start)
+}
+
+let smoothed = 1;
+const EMA = 0.18;
+
+[reelDark, reelPinkEl, reelCroissant, reelJoohoon].forEach(v => {
+  v.addEventListener('loadedmetadata', () => {
+    v.pause();
+    v.currentTime = 0;
+  });
+});
+
+// Load reels as in-memory blobs so scrubbing works even where the host
+// (e.g. Cloudflare Pages) serves media without HTTP Range support —
+// without seekable ranges, setting currentTime is a no-op.
+async function loadReelBlob(video, url) {
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(res.status);
+    const blob = await res.blob();
+    video.src = URL.createObjectURL(blob);
+    video.load();
+  } catch (e) {
+    console.warn('reel blob load failed', url, e); // keep the <source> fallback
+  }
+}
+loadReelBlob(reelDark, 'fofo.mov');
+loadReelBlob(reelPinkEl, 'fofo_pink.mov');
+loadReelBlob(reelCroissant, '牛角包.mp4');
+loadReelBlob(reelJoohoon, 'johoon.mp4');
+
+// ── SKELETON COLORS (reads current theme) ────────────────────────────────────
+function skeletonColor() {
+  return getComputedStyle(html).getPropertyValue('--skeleton').trim();
+}
+function landmarkColor() {
+  return getComputedStyle(html).getPropertyValue('--landmark').trim();
+}
+function landmarkFill() {
+  return getComputedStyle(html).getPropertyValue('--landmark-fill').trim();
+}
+
+// ── MEDIAPIPE ─────────────────────────────────────────────────────────────────
+const hands = new Hands({
+  locateFile: f => `https://cdn.jsdelivr.net/npm/@mediapipe/hands/${f}`
+});
+hands.setOptions({
+  maxNumHands: 1,
+  modelComplexity: 1,
+  minDetectionConfidence: 0.72,
+  minTrackingConfidence: 0.55,
+});
+
+hands.onResults(results => {
+  ctx.clearRect(0, 0, skeletonCanvas.width, skeletonCanvas.height);
+
+  if (!results.multiHandLandmarks?.length) {
+    gestureLabel.textContent = 'NO HAND · PAUSED';
+    camDot.style.background  = '#6b7280';
+    return;
+  }
+
+  const lm  = results.multiHandLandmarks[0];
+  const raw = handOpenness(lm);
+  smoothed  = smoothed * (1 - EMA) + raw * EMA;
+
+  const reel = activeReel();
+  const dur = reel.duration;
+  const page = html.dataset.page;
+  const croissant = page === 'croissant';
+
+  // noir/fofo: open hand = start (0), fist = end — ORIGINAL snappy direct seek.
+  // croissant: fist = intact (0), open = burst (end) — driven by the glide loop.
+  // joohoon:   scroll-driven, not gesture — skip hand control entirely.
+  const t = croissant ? smoothed : (1 - smoothed);
+  if (page !== 'croissant' && page !== 'joohoon' && dur && !isNaN(dur)) {
+    reel.currentTime = t * dur;
+  }
+
+  const pct = dur ? Math.round(t * 100) : 0;
+  if (smoothed >= 0.72) {
+    gestureLabel.textContent = croissant ? `BURST · OPEN  ${pct}%` : `OPEN · START  ${pct}%`;
+    camDot.style.background  = '#22c55e';
+  } else if (smoothed <= 0.28) {
+    gestureLabel.textContent = croissant ? `CLOSED · FIST  ${pct}%` : `FIST · END  ${pct}%`;
+    camDot.style.background  = '#ef4444';
+  } else {
+    gestureLabel.textContent = croissant ? `OPENING  ${pct}%` : `FOLDING  ${pct}%`;
+    camDot.style.background  = '#f59e0b';
+  }
+
+  drawConnectors(ctx, lm, HAND_CONNECTIONS, { color: skeletonColor(), lineWidth: 1.5 });
+  drawLandmarks(ctx, lm, {
+    color: landmarkColor(),
+    fillColor: landmarkFill(),
+    lineWidth: 1,
+    radius: 3
+  });
+});
+
+const camera = new Camera(webcamVideo, {
+  // skip the (expensive) hand inference on the scroll page — the cam is hidden
+  // there, and freeing the CPU/GPU keeps the video scrub smooth.
+  onFrame: async () => {
+    if (html.dataset.page === 'joohoon') return;
+    await hands.send({ image: webcamVideo });
+  },
+  width: 640, height: 480,
+});
+camera.start().catch(err => {
+  console.warn('Webcam unavailable:', err);
+  gestureLabel.textContent = 'NO CAMERA';
+  camDot.style.background  = '#ef4444';
+});
+
+// ── SCRUB GLIDE LOOP ──────────────────────────────────────────────────────────
+// Runs every animation frame (≈60fps) and eases the active reel toward the
+// hand-driven target time. Small incremental seeks decode forward/back frame by
+// frame, so the video plays smoothly through the whole sequence rather than
+// snapping to a handful of keyframes. The `seeking` guard avoids seek pile-up.
+// ── WHEEL-SCRUB (joohoon page) ───────────────────────────────────────────────
+// The page is locked; the wheel (and touch drag) advance a 0..1 progress value
+// that the glide loop maps to video time. Nothing scrolls, so there's no
+// compositor jank competing with the video seeks.
+const joohoonScroll = document.getElementById('joohoon-scroll');
+let joohoonProgress = 0;
+const clamp01 = v => Math.min(1, Math.max(0, v));
+
+// tags pop in one-by-one as the scroll progress passes each threshold, and the
+// top-centre progress bar fills with the scrub position
+const jhTags = [...document.querySelectorAll('.jh-tag')];
+const jhProgressFill = document.getElementById('jh-progress-fill');
+function updateJoohoonReveal() {
+  for (const el of jhTags) {
+    el.classList.toggle('show', joohoonProgress >= parseFloat(el.dataset.at || '0'));
+  }
+  if (jhProgressFill) jhProgressFill.style.width = (joohoonProgress * 100) + '%';
+}
+
+joohoonScroll.addEventListener('wheel', e => {
+  e.preventDefault(); // lock the page — scroll only scrubs
+  joohoonProgress = clamp01(joohoonProgress + e.deltaY * 0.00065);
+}, { passive: false });
+
+// touch drag (trackpad/phone): vertical drag scrubs
+let jhTouchY = null;
+joohoonScroll.addEventListener('touchstart', e => { jhTouchY = e.touches[0].clientY; }, { passive: true });
+joohoonScroll.addEventListener('touchmove', e => {
+  if (jhTouchY == null) return;
+  const y = e.touches[0].clientY;
+  joohoonProgress = clamp01(joohoonProgress + (jhTouchY - y) * 0.0022);
+  jhTouchY = y;
+  e.preventDefault();
+}, { passive: false });
+joohoonScroll.addEventListener('touchend', () => { jhTouchY = null; }, { passive: true });
+
+function scrubLoop() {
+  const page = html.dataset.page;
+  // noir/pink keep the original direct-seek control (handled in onResults).
+  if (page === 'croissant') {
+    const reel = activeReel();
+    const dur  = reel.duration;
+    if (dur && !isNaN(dur) && !reel.seeking) {
+      const target = smoothed * dur; // fist = intact (0), open = burst (end)
+      const cur = reel.currentTime;
+      const diff = target - cur;
+      if (Math.abs(diff) > 0.012) {
+        reel.currentTime = cur + diff * 0.3; // glide → plays through the burst
+      }
+    }
+  } else if (page === 'joohoon') {
+    updateJoohoonReveal();
+    const dur = reelJoohoon.duration;
+    if (dur && !isNaN(dur) && !reelJoohoon.seeking) {
+      const target = joohoonProgress * dur; // scroll position → video time
+      const cur = reelJoohoon.currentTime;
+      const diff = target - cur;
+      if (Math.abs(diff) > 0.012) {
+        reelJoohoon.currentTime = cur + diff * 0.35; // glide with the scroll
+      }
+    }
+  }
+  requestAnimationFrame(scrubLoop);
+}
+requestAnimationFrame(scrubLoop);
+</script>
+
+
+
+</body></html>
